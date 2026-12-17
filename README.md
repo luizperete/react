@@ -31,7 +31,7 @@ Abra o seu terminal e execute os comandos:
 
 ```bash
 # 1. Clone este repositório (faça isso apenas na primeira vez)
-git clone https://github.com
+git clone https://github.com/luizperete/react
 
 # 2. Entre na pasta raiz do repositório
 cd SEU-REPOSITORIO
