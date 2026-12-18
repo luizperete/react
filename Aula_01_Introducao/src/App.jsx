@@ -4,119 +4,57 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+function Cabecalho() {
+  const tituloCurso = "Curso de React - Aula 01";
+  const dataAtual = new Date().toLocaleDateString("pt-BR");
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    <header style={{ borderBottom: "2px solid #61dafb", paddingBottom: "10px", marginBottom: "20px" }}>
+      {/* Usamos chaves {} para inserir variáveis ou expressões JavaScript dentro do HTML */}
+      <h1>⚛️ {tituloCurso}</h1>
+      <p>Data da aula: <strong>{dataAtual}</strong></p>
+    </header>
+  );
 }
 
-export default App
+// 2. Este é o componente principal da aplicação, exportado para o arquivo main.jsx
+function App() {
+  const nomeProfessor = "Seu Nome";
+  const topicosAula = [
+    "O que é React e SPA (Single Page Application)",
+    "Estrutura de pastas de um projeto Vite",
+    "Como funciona a sintaxe JSX",
+    "Regras básicas: className, tags fechadas e elemento pai único"
+  ];
+
+  // Regra do JSX: Todo componente deve retornar apenas UM elemento pai (aqui usamos a <div>)
+  return (
+    <div style={{ fontFamily: "sans-serif", maxWidth: "600px", margin: "40px auto", padding: "20px" }}>
+      
+      {/* Chamando o componente criado acima como se fosse uma tag HTML */}
+      <Cabecalho />
+
+      <main>
+        <h2>Bem-vindos à turma!</h2>
+        <p>Instrutor(a): {nomeProfessor}</p>
+
+        <h3>O que vamos aprender hoje:</h3>
+        <ul>
+          {/* Exemplo prático de como renderizar uma lista simples */}
+          {topicosAula.map((topico, index) => (
+            <li key={index} style={{ marginBottom: "8px" }}>
+              {topico}
+            </li>
+          ))}
+        </ul>
+      </main>
+
+      <footer style={{ marginTop: "30px", fontSize: "0.9rem", color: "#666" }}>
+        <p>💡 Desafio rápido: Tente alterar o nome do professor no código e veja a tela atualizar sozinha!</p>
+      </footer>
+
+    </div>
+  );
+}
+
+export default App;
